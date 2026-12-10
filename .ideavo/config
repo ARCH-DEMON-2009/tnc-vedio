@@ -28,7 +28,7 @@
     {
       "name": "Run Dev Server",
       "command": "PORT=3000 pnpm --filter @workspace/api-server run dev",
-      "port": "3000"
+      "port": 3000
     }
   ],
   "deploySteps": [],
@@ -44,6 +44,26 @@
     {
       "name": "default",
       "path": ".env"
+    },
+    {
+      "name": "api-server",
+      "path": "artifacts/api-server/.env"
+    },
+    {
+      "name": "tnc-web",
+      "path": "artifacts/tnc-web/.env"
+    },
+    {
+      "name": "mockup-sandbox",
+      "path": "artifacts/mockup-sandbox/.env"
+    },
+    {
+      "name": "db",
+      "path": "lib/db/.env"
+    },
+    {
+      "name": "mobile",
+      "path": "mobile/.env"
     }
   ]
 }
