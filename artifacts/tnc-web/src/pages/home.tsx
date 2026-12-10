@@ -1,10 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "wouter";
 import { useGetSliders, useGetCourses } from "@/lib/api-client";
-import { Video, FileText, Award, ChevronLeft, ChevronRight, ArrowRight, CheckCircle, Star, Flame, Brain, Zap, Sparkles, Stethoscope } from "lucide-react";
-import { motion } from "framer-motion";
-import Layout from "@/components/Layout";
-import { getStreakData } from "@/lib/streak";
 import { getUser } from "@/lib/auth";
 import CoursePrice from "@/components/CoursePrice";
 import { BATCH_THUMBNAIL_URL } from "@/lib/course-media";
@@ -72,139 +68,13 @@ function SliderCarousel() {
         </>
       )}
     </div>
-  );
-}
-
-function StreakWidget() {
-  const [streak, setStreak] = useState<ReturnType<typeof getStreakData> | null>(null);
-  const user = getUser();
-
-  useEffect(() => {
-    setStreak(getStreakData());
-  }, []);
-
-  if (!user || !streak) return null;
-
-  const { currentStreak, longestStreak, todayVideos, todayQuizzes } = streak;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="mx-4 my-4 max-w-5xl md:mx-auto"
-    >
-      <div className="winter-streak-panel rounded-2xl p-5 text-white shadow-lg">
-        <div className="flex items-center justify-between flex-wrap gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center">
-              <Flame size={28} className="text-white" />
-            </div>
-            <div>
-              <div className="text-3xl font-black">{currentStreak} <span className="text-lg font-semibold">day streak</span></div>
-              <div className="text-white/80 text-sm mt-0.5">
-                {currentStreak === 0
-                  ? "Start studying today to begin your streak!"
-                  : currentStreak === 1
-                    ? "Great start! Come back tomorrow to continue 🔥"
-                    : `${currentStreak} days strong! Keep it up 💪`}
-              </div>
-            </div>
-          </div>
-          <div className="flex gap-4 text-sm">
-            <div className="text-center">
-              <div className="text-2xl font-black">{todayVideos}</div>
-              <div className="text-white/70">videos today</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-black">{todayQuizzes}</div>
-              <div className="text-white/70">quizzes today</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-black">{longestStreak}</div>
-              <div className="text-white/70">best streak</div>
-            </div>
-          </div>
-        </div>
-        <div className="mt-4 flex gap-3">
-          <Link
-            href="/videos"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-sm font-semibold transition-colors"
-          >
-            <Video size={14} /> Watch a video
-          </Link>
-          <Link
-            href="/quiz"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-sm font-semibold transition-colors"
-          >
-            <Brain size={14} /> Take a quiz
-          </Link>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-function CourseCard({ course }: { course: { id: number; rowId: string; name: string; description: string; price?: string; imageUrl?: string | null; createdAt?: string } }) {
-  const isNew = course.createdAt
-    ? (Date.now() - new Date(course.createdAt).getTime()) / (1000 * 60 * 60 * 24) <= 30
-    : false;
-
-  return (
-    <motion.div
-      whileHover={{ y: -4 }}
-      transition={{ type: "spring", stiffness: 300 }}
-      className="winter-frosted-panel group overflow-hidden shadow-[4px_4px_0_hsl(165_48%_24%_/_0.12)] transition-shadow hover:shadow-[0_18px_42px_rgba(31,92,119,0.18)]"
-    >
-      <div className="relative h-44 overflow-hidden bg-[hsl(var(--muted))]">
-        <img
-          src={BATCH_THUMBNAIL_URL}
-          alt={course.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
-        {isNew && (
-          <div className="absolute left-3 top-3 flex items-center gap-0.5 bg-[hsl(var(--secondary))] px-2 py-0.5 text-[10px] font-bold text-[hsl(var(--foreground))]">
-            <Zap size={9} /> NEW
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-      </div>
-      <div className="p-5">
-        <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2 mb-1">{course.name}</h3>
-        {course.description && course.description !== "" && course.description !== "Description" && (
-          <p className="text-xs text-gray-500 line-clamp-2 mb-3">{course.description}</p>
-        )}
-        <CoursePrice price={course.price} />
-        <div className="flex gap-2 mt-3">
-          <Link
-            href={`/courses/${course.rowId}`}
-            className="flex-1 text-center py-2 px-3 text-xs font-semibold text-white tnc-brand-gradient hover:opacity-90 transition-opacity"
-          >
-            View Course
-          </Link>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-export default function HomePage() {
-  const { data: courses, isLoading: coursesLoading } = useGetCourses();
-
-  const features = [
-    { icon: Video, title: "HD Video Lectures", desc: "Comprehensive video sessions by expert faculty" },
-    { icon: FileText, title: "Digital E-Notes", desc: "Well-structured PDF notes for offline study" },
-    { icon: Award, title: "NORCET Focused", desc: "Specially designed for AIIMS, NORCET & CHO exams" },
-    { icon: CheckCircle, title: "Live Doubt Sessions", desc: "Interactive live batches with real-time support" },
-  ];
-
-  const exams = ["NORCET", "AIIMS Nursing", "ESIC Nursing", "CHO (Community Health)", "DSSSB", "RUHS", "State Nursing Exams"];
+const exams = ["NORCET", "AIIMS Nursing", "ESIC Nursing", "CHO (Community Health)", "DSSSB", "RUHS", "State Nursing Exams"];
 
   const courseList = Array.isArray(courses) ? courses : [];
 
   return (
     <Layout>
       <SliderCarousel />
-      <StreakWidget />
 
       {/* Editorial hero */}
       <section className="tnc-hero-gradient overflow-hidden px-4 py-14 text-white md:py-20">

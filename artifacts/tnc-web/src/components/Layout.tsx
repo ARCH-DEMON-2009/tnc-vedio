@@ -11,8 +11,9 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
-const SUPPORT_URL = "https://t.me/testsagarbot";
-const CHANNEL_URL = "https://t.me/tnc_test_series_free";
+const JOIN_CHANNEL_URL = "https://t.me/+UHxgL3Zfnks2NTRl";
+const BACKUP_CHANNEL_URL = "https://t.me/+P4WnXFrrtn85MzU9";
+const SUPPORT_BOT_URL = "https://t.me/Zxkaihelpbot";
 
 type NavItem =
   | { path: string; label: string; icon: React.ElementType; external?: undefined }
@@ -26,6 +27,7 @@ const navItems: NavItem[] = [
   { path: "/enotes", label: "E-Notes", icon: FileText },
   { path: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { path: "/courses", label: "Courses", icon: BookOpen },
+  { path: "/analytics", label: "Analytics", icon: BarChart3 },
 ];
 
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
@@ -55,10 +57,10 @@ function VisitorGreeting() {
     }
     if (name) localStorage.setItem(VISITOR_NAME_KEY, name);
 
-    fetch("https://api.waifu.im/images?IncludedTags=waifu&IsNsfw=False&PageSize=1", { headers: { Accept: "application/json" } })
-      .then((response) => response.ok ? response.json() as Promise<{ items?: Array<{ url?: string }> }> : null)
+    fetch("https://nekosia.cat/api/v2/images/waifu", { headers: { Accept: "application/json" } })
+      .then((response) => response.ok ? response.json() as Promise<{ url?: string }> : null)
       .then((data) => {
-        const url = data?.items?.[0]?.url;
+        const url = data?.url;
         if (url?.startsWith("https://")) setWaifuUrl(url);
       })
       .catch(() => undefined);
@@ -246,7 +248,7 @@ export default function Layout({ children }: LayoutProps) {
                 </>
               ) : (
                 <a
-                  href={SUPPORT_URL}
+                  href={SUPPORT_BOT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors"
@@ -257,7 +259,7 @@ export default function Layout({ children }: LayoutProps) {
                 </a>
               )}
               <a
-                href={CHANNEL_URL}
+                href={JOIN_CHANNEL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white hover:bg-white/25 transition-colors"
@@ -265,6 +267,16 @@ export default function Layout({ children }: LayoutProps) {
               >
                 <Send size={14} />
                 Join Channel
+              </a>
+              <a
+                href={BACKUP_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white hover:bg-white/25 transition-colors"
+                data-testid="nav-backup-channel"
+              >
+                <Send size={14} />
+                Backup Channel
               </a>
             </div>
           </div>
@@ -391,7 +403,7 @@ export default function Layout({ children }: LayoutProps) {
             {/* Support link */}
             <div className="border-t mt-2 pt-2 px-4">
               <a
-                href={SUPPORT_URL}
+                href={SUPPORT_BOT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-1 py-2 text-sm font-medium text-blue-600 hover:text-blue-700"
@@ -400,7 +412,7 @@ export default function Layout({ children }: LayoutProps) {
                 Contact Admin / Support
               </a>
               <a
-                href={CHANNEL_URL}
+                href={JOIN_CHANNEL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-1 py-2 text-sm font-medium text-blue-600 hover:text-blue-700"
@@ -408,6 +420,16 @@ export default function Layout({ children }: LayoutProps) {
               >
                 <Send size={16} />
                 Join Channel for Updates
+              </a>
+              <a
+                href={BACKUP_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-1 py-2 text-sm font-medium text-blue-600 hover:text-blue-700"
+                data-testid="mobile-backup-channel"
+              >
+                <Send size={16} />
+                Backup Channel
               </a>
             </div>
           </div>

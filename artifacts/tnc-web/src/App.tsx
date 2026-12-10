@@ -23,6 +23,7 @@ import LeaderboardPage from "@/pages/leaderboard";
 import QuizPage from "@/pages/quiz";
 import QuizTakePage from "@/pages/quiz-take";
 import BuyPage from "@/pages/buy";
+import AnalyticsPage from "@/pages/analytics";
 import WinterEffectsProvider, { useWinterEffects } from "@/components/WinterEffectsProvider";
 import WinterSnowfall from "@/components/WinterSnowfall";
 import { ApiError } from "@/lib/api-client/custom-fetch";
@@ -95,6 +96,7 @@ function Router() {
       <Route path="/quiz" component={QuizPage} />
       <Route path="/quiz/:examId" component={QuizTakePage} />
       <Route path="/buy" component={BuyPage} />
+      <Route path="/analytics" component={AnalyticsPage} />
       <Route path="/admin" component={AdminPage} />
       <Route path="/watch/:sessionId" component={WatchPage} />
       <Route path="/pdf/:sessionId" component={PdfViewerPage} />
